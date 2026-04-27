@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Footprint Tracker | Reclaim Your Privacy</title>
+    <meta name="description" content="Track your digital footprint, discover data breaches, and automate GDPR right-to-erasure requests with AI.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Auth Modal -->
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-modal glass-card">
+            <div class="auth-logo">
+                <span class="material-icons-outlined logo-icon">fingerprint</span>
+                <h1>Footprint<span class="highlight">Tracker</span></h1>
+            </div>
+            <p class="auth-subtitle">Monitor your digital exposure. Reclaim your privacy.</p>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+                <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Register</button>
+            </div>
+
+            <form id="auth-form" class="auth-form">
+                <div class="input-group">
+                    <span class="material-icons-outlined input-icon">email</span>
+                    <input type="email" id="auth-email" placeholder="Email Address" required autocomplete="email">
+                </div>
+                <div class="input-group">
+                    <span class="material-icons-outlined input-icon">lock</span>
+                    <input type="password" id="auth-password" placeholder="Password" required autocomplete="current-password">
+                </div>
+                <p id="auth-error" class="auth-error hidden"></p>
+                <button type="submit" class="btn btn-primary" id="auth-submit-btn" style="width:100%; justify-content:center;">
+                    <span class="material-icons-outlined">login</span>
+                    <span id="auth-btn-label">Sign In</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="hidden">
+        <nav class="glass-nav">
+            <div class="nav-logo">
+                <span class="material-icons-outlined logo-icon">fingerprint</span>
+                <h1>Footprint<span class="highlight">Tracker</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-target="view-dashboard">Dashboard</a></li>
+                <li><a href="#" data-target="view-history">History</a></li>
+            </ul>
+            <div class="nav-profile">
+                <span id="nav-user-email" style="font-size:0.8rem; color: var(--text-secondary); margin-right: 0.75rem;"></span>
+                <img id="nav-avatar" src="" alt="Profile" class="avatar">
+                <button id="btn-logout" class="btn" style="margin-left:0.75rem; padding: 0.4rem 0.9rem; font-size:0.8rem; background: rgba(239,68,68,0.15); color: var(--alert); border:1px solid rgba(239,68,68,0.3); border-radius: 8px;">
+                    <span class="material-icons-outlined" style="font-size:1rem;">logout</span>
+                </button>
+            </div>
+        </nav>
+
+        <main class="dashboard-container">
+            <div id="view-dashboard">
+                <header class="dashboard-header">
+                    <div>
+                        <h2>Welcome back, <span id="header-user-name">User</span></h2>
+                        <p>Here is an overview of your digital footprint across the web.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-scan">
+                        <span class="material-icons-outlined">search</span>
+                        New Scan
+                    </button>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon alert"><span class="material-icons-outlined">warning</span></div>
+                        <div class="stat-info">
+                            <h3>Data Breaches</h3>
+                            <p class="stat-value" id="val-breaches">--</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon warning"><span class="material-icons-outlined">dns</span></div>
+                        <div class="stat-info">
+                            <h3>Exposed Records</h3>
+                            <p class="stat-value" id="val-records">--</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon success"><span class="material-icons-outlined">gavel</span></div>
+                        <div class="stat-info">
+                            <h3>Erasure Drafts</h3>
+                            <p class="stat-value" id="val-drafts">--</p>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="scanner-section glass-card">
+                    <h3>Check Your Footprint</h3>
+                    <p>Click <strong>Scan Now</strong> to check your account for known data breaches.</p>
+                    <form id="scan-form" class="scan-form">
+                        <button type="submit" class="btn btn-secondary" id="btn-submit-scan">
+                            <span class="material-icons-outlined">manage_search</span>
+                            Scan Now
+                        </button>
+                    </form>
+                    <div id="scan-results" class="scan-results hidden">
+                        <div class="loader-container hidden" id="scan-loader">
+                            <div class="loader"></div>
+                            <p>Scanning the dark web and data brokers...</p>
+                        </div>
+                        <div class="results-content hidden" id="results-content">
+                            <h4>Scan Results</h4>
+                            <ul class="breach-list" id="breach-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="eraser-section glass-card hidden" id="eraser-section">
+                    <h3>Automated Erasure</h3>
+                    <p>Our AI will draft legal right-to-erasure emails for each breach found in your scan.</p>
+                    <div class="draft-container" id="draft-container"></div>
+                    <button class="btn btn-primary" id="btn-generate-draft" style="margin-top: 15px;">Generate Right-to-Erasure Drafts</button>
+                    <div id="eraser-loader" class="loader-container hidden" style="margin-top:15px">
+                        <div class="loader"></div>
+                        <p>Gemini AI is drafting legal requests...</p>
+                    </div>
+                </section>
+            </div>
+
+            <div id="view-history" class="hidden">
+                <header class="dashboard-header">
+                    <div>
+                        <h2>Your History</h2>
+                        <p>Past scans and right-to-erasure drafts for your account.</p>
+                    </div>
+                    <button class="btn btn-secondary" id="btn-fetch-history">
+                        <span class="material-icons-outlined">refresh</span>
+                        Refresh
+                    </button>
+                </header>
+                <div class="history-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <section class="glass-card" style="padding: 1.5rem; border-radius: 16px;">
+                        <h3 style="margin-bottom: 1rem;">Past Scans</h3>
+                        <ul class="breach-list" id="history-scans-list">
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Click Refresh to load.</p>
+                        </ul>
+                    </section>
+                    <section class="glass-card" style="padding: 1.5rem; border-radius: 16px;">
+                        <h3 style="margin-bottom: 1rem;">Past Erasure Drafts</h3>
+                        <div id="history-drafts-list" class="draft-container" style="background: transparent; padding: 0; border: none; margin-top: 0;">
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Click Refresh to load.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
